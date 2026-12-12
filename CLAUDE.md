@@ -1,7 +1,7 @@
 # PowerUP plugins
 
 Free Claude plugins from PowerUP, a retail operations platform. This repo is
-public and holds two plugins, listed by one marketplace file at its root.
+public and holds two plugins.
 
 | | Retail operations | Extension builder |
 | --- | --- | --- |
@@ -12,9 +12,6 @@ public and holds two plugins, listed by one marketplace file at its root.
 They are two plugins on purpose: different people, different connectors, and
 skills that would compete for the same request if mixed. Do not merge them.
 
-**Status (2026-12-12):** decisions only. Nothing is built; the repo holds this
-file and the license.
-
 ## This repo is public
 
 Everything committed here is read by strangers. Never commit:
@@ -23,7 +20,8 @@ Everything committed here is read by strangers. Never commit:
   or an example in a skill. Examples use invented stores and numbers;
 - code, paths, table names or internal issue numbers from PowerUP's private
   repositories;
-- a key, token or connector URL that is not already public.
+- a key, token or connector URL that is not already public;
+- working plans, status notes or open questions. They are kept privately.
 
 Test a skill against real data outside the repo and commit only the skill.
 
@@ -40,8 +38,10 @@ Test a skill against real data outside the repo and commit only the skill.
 - **Check the inputs before advising.** A review that reads stale stock or
   half-attributed sales gives confident wrong advice. Say what is missing and
   stop, or skip the step and say so.
+- **Do not hard-code this repo's owner or name in a skill.** The README's
+  install command is the one place it appears.
 - **Every skill is maintained.** A stale skill under the PowerUP name costs
-  more than a missing one. Do not add a ninth without a reason.
+  more than a missing one. Do not add one without a reason.
 
 ## Retail operations plugin
 
@@ -71,7 +71,7 @@ Three routes, and every skill must work on each one it claims:
 
 ### The eight skills
 
-All eight ship together. The names are working names.
+The names are working names.
 
 | Skill | Answers | Needs |
 | --- | --- | --- |
@@ -115,15 +115,10 @@ All eight ship together. The names are working names.
   saved as a report, tasks, stock lists and coaching plans, and the next run
   reports progress against them.
 
-Not settled yet, decide before writing the skill concerned: which skill owns
-depth and breadth (styles ranked by units sold), the size-share comparison,
-and the store benchmark (units per transaction, add-on rate, average sale by
-store).
+### Suggesting a connector
 
-### Where the nudge goes
-
-Suggesting a connector happens only in **Get the data** and **Make the
-plan**, never inside the analysis:
+This happens only in **Get the data** and **Make the plan**, never inside the
+analysis:
 
 - at the start, once: if they upload a file while a connector is available,
   say it can pull the data itself next time;
@@ -132,58 +127,28 @@ plan**, never inside the analysis:
 - at the end: what saving the plan into PowerUP adds, which is that next
   month's run remembers this one.
 
-### Build order
-
-1. Get the data, with a real run on the Shopify route and the upload route
-   before anything else is written. Both are untested, and they are the main
-   risk across all eight skills.
-2. The four small skills, each tested alone against a real merchant's data.
-3. The two reviews: their own steps plus calls to the small skills.
-4. Make the plan.
-
 ## Extension builder plugin
-
-Not mapped in detail yet. What is decided:
 
 - **Connectors:** Shopify's developer MCP (docs and API schemas, not the
   store connector), GitHub, and PowerUP only if the extension calls
   PowerUP's backend.
-- **Skills, as a first sketch:** set up a Shopify app, deploy the extension,
-  test it on POS, change it safely.
 - **The merchant's own code never goes in the plugin.** A published plugin is
   the same for everyone. Their code is handed over as a repo or a download,
   with a `CLAUDE.md` at its root that says what the code is and points here.
 
-## Checks to add
+## Before a release
 
-- **Connector drift.** The retail skills name PowerUP connector tools, which
-  are defined in PowerUP's private codebase. A tool renamed there breaks a
-  skill here without any error. Planned: a CI check that compares the tool
-  names the skills use against the live connector's tool list. Until it
-  exists, check the names by hand before a release.
-
-## Not verified, read the current docs first
-
-- The plugin and marketplace manifest format, and whether one marketplace
-  file can list both plugins as assumed above.
-- The public Claude plugin directory's submission and listing rules.
-- The convention for declaring optional connectors by category.
-- What Shopify's store connector can pull at a real merchant's volume: a
-  year of orders and stock per location.
-- Whether every figure a skill needs is returned by the PowerUP connector
-  today. Hourly transactions, last-sold age and markdown share were not, as
-  of this date.
-
-## Where it lives
-
-- The repo will move to a PowerUP organisation on GitHub and may be renamed.
-  Do not hard-code the owner or repo name in a skill; the README's install
-  command is the one place it appears.
-- The plugins are promoted from pages on the PowerUP Hub, which link here.
-- License: MIT.
+- **Check connector tool names.** The retail skills name PowerUP connector
+  tools. A tool renamed on the connector breaks a skill here without any
+  error, so compare the names the skills use against the connector's live
+  tool list.
+- **Read the current plugin docs** before writing or changing a manifest.
+  The format changes, and a model's memory of it is not a source.
 
 ## Commits
 
 - Start the subject with a [gitmoji](https://gitmoji.dev/).
 - Subject at most 50 characters including the emoji; body wrapped at 72.
 - A blank line between subject and body.
+
+License: MIT.
